@@ -1,0 +1,44 @@
+body
+{
+    font-family: sans-serif;
+    background-color: #dcffef;
+}
+
+main
+{
+    min-height: calc(100vh - 56px - 56px);
+}
+
+/* 1. Ensure the row handles heights correctly */
+#All, #Completed {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* 2. Make the column wrapper a flex container */
+.col-xl-2, .col-lg-3, .col-md-4, .col-sm-6 {
+    display: flex;
+    flex-direction: column;
+}
+
+/* 3. Make the card itself fill 100% of the available height */
+.card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+}
+
+/* 4. Push the button to the very bottom of the card */
+.card button {
+    margin-top: auto;
+}
+
+/* 5. Handle uneven text length (from previous step) */
+.line-clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+    min-height: 4.5em; /* Adjust based on your font size to keep space consistent */
+}
